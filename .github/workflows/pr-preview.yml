@@ -10,7 +10,6 @@ concurrency:
   group: pr-preview
   cancel-in-progress: false
 env:
-  JEKYLL_ENV: production
   GITHUB_PR_NUMBER: ${{ github.event_name == 'issue_comment' && github.event.issue.number || github.event.pull_request.number }}
 jobs:
   cache-refresh:
@@ -201,15 +200,7 @@ jobs:
   preview-create-build:
     needs: preview-create-init
     runs-on: ubuntu-latest
-    env:
-      PREVIEW_WATCH:
-        ${{
-          contains(github.event.pull_request.labels.*.name, 'preview/watch') ||
-          contains(github.event.issue.labels.*.name, 'preview/watch') || (
-            github.event_name == 'issue_comment' &&
-            github.event.comment.body == '/preview watch'
-          )
-        }}
+    permissions: {}
     outputs:
       artifact-id: ${{ steps.upload-site.outputs.artifact-id }}
     steps:
@@ -224,28 +215,30 @@ jobs:
           git fetch https://github.com/${{ needs.preview-create-init.outputs.repository }} ${{ needs.preview-create-init.outputs.sha }}
           git merge --squash ${{ needs.preview-create-init.outputs.sha }} --no-edit
           git commit -m "Merge #${{ env.GITHUB_PR_NUMBER }} for preview build"
-      - name: Setup Ruby
-        uses: ruby/setup-ruby@v1
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          ruby-version: "3.4"
-          bundler-cache: ${{ env.PREVIEW_WATCH }}
-          cache-version: PR-${{ env.GITHUB_PR_NUMBER }}
-      - name: Jekyll Build
-        run: |
-          echo "url: https://${{ needs.preview-create-init.outputs.domain }}" > _action.yml
-          echo "baseurl: ${{ needs.preview-create-init.outputs.pathname }}/PR${{ env.GITHUB_PR_NUMBER }}" >> _action.yml
-          echo "source: ${{ github.workspace }}" >> _action.yml
-          echo "destination: /home/runner/site" >> _action.yml
-          echo "preview:" >> _action.yml
-          echo "  pr-number: ${{ env.GITHUB_PR_NUMBER }}" >> _action.yml
-          ${{ env.PREVIEW_WATCH }} || bundle install --jobs 4
-          bundle exec jekyll build --trace --config _config.yml,_action.yml
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Install Dependencies
+        env:
+          npm_config_registry: https://registry.npmjs.org/
+        run: pnpm install --frozen-lockfile
+      - name: VitePress Build
+        env:
+          SITE_URL: https://${{ needs.preview-create-init.outputs.domain }}
+          SITE_BASEURL: ${{ needs.preview-create-init.outputs.pathname }}/PR${{ env.GITHUB_PR_NUMBER }}
+          PREVIEW_PR_NUMBER: ${{ env.GITHUB_PR_NUMBER }}
+          DISABLE_WEBP: "1"
+        run: pnpm build
       - id: upload-site
         name: Upload Site
         uses: actions/upload-artifact@v4
         with:
           name: site
-          path: /home/runner/site
+          path: _site
   preview-create-deploy:
     needs: [preview-create-init, preview-create-build]
     runs-on: ubuntu-latest

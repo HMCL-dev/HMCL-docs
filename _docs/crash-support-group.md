@@ -5,11 +5,9 @@ date: 2024-03-05 17:00:00 +0800
 author: zkitefly
 ---
 
-<!----{{'>'}}
 <div id="alert-modal">
 <div class="notice">
-{% capture notice %}
-<!---->
+
 <h1 id="" align="center">加入群聊前请注意</h1>
 
 - 游戏非正常退出时，请点击左下角 ![](/assets/img/docs/groups/button-1.png "导出游戏崩溃日志") 按钮（不是 ![](/assets/img/docs/groups/button-2.png "日志") 按钮），并完整发送生成的报错压缩包
@@ -25,14 +23,11 @@ author: zkitefly
 - 本群仅处理游戏崩溃相关问题，其他话题请到其他群讨论
 
 ---
-<!----{{'>'}}
-{% endcapture %}
-{{ notice | markdownify }}
+
 <p class="text-center">请等待 <span id="countdown">5</span> 秒，请认真阅读注意事项</p>
 <button id="close-btn" class="btn align-center" disabled>我已了解</button>
 </div>
 </div>
-<!---->
 
 如果你遇到了游戏非正常退出问题，欢迎加入报错崩溃交流群咨询解决方案：[Minecraft 报错崩溃交流群 (666546887)](https://qm.qq.com/q/nG0Ti1kJri)
 
@@ -42,7 +37,6 @@ author: zkitefly
 
 由于加群人数过多，我们会移出问题已解决的用户。如果你在被移出后遇到了新的问题需要求助，你可以再次加群。
 
-<!----{{'>'}}
 <style>
 .initial-content {
   position: relative;

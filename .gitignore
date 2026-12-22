@@ -1,4 +1,7 @@
 _site
+.vitepress/cache/
+.vitepress/dist/
+*.timestamp-*.mjs
 .sass-cache
 .jekyll-cache
 .jekyll-metadata
