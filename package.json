@@ -13,14 +13,8 @@
     "test": "node --test tests/vitepress.test.mjs"
   },
   "dependencies": {
-    "@11ty/eleventy": "3.1.7",
-    "cheerio": "1.2.0",
     "csv-parse": "7.0.3",
-    "highlight.js": "11.12.0",
-    "html-minifier-terser": "7.2.0",
-    "liquidjs": "10.30.1",
     "markdown-it": "15.0.3",
-    "markdown-it-attrs": "5.0.1",
     "markdown-it-footnote": "4.0.0",
     "sharp": "0.35.5",
     "terser": "5.51.2",

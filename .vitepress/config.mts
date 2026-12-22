@@ -149,14 +149,8 @@ export default defineConfig({
 
   srcExclude: [
     'README.md',
-    'ELEVENTY.md',
-    '404.md',
     '_changelogs/**',
-    'build/**',
-    'theme/**',
-    'tools/**',
     'tests/**',
-    '_eleventy/**',
     'node_modules/**',
   ],
 

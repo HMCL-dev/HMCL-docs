@@ -28,17 +28,7 @@ const MIME_TYPES = {
   '.json': 'application/json; charset=utf-8',
 };
 
-const LEGACY_REMOVED_PREFIXES = [
-  'css/',
-  'js/plugins/',
-  'js/vendor/',
-  'js/meta.js',
-  'js/_main.js',
-  'js/theme.js',
-  'js/settings.js',
-  'js/main.min.js.map',
-  'js/hmcl-signature-verify.js',
-];
+const LEGACY_REMOVED_PREFIXES = ['js/hmcl-signature-verify.js'];
 
 function shouldCopyAsset(relPosix) {
   if (/\.(?:scss|map)$/i.test(relPosix)) return false;
