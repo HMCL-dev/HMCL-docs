@@ -1,0 +1,355 @@
+/* ==========================================================================
+   HMCL Theme + Minimal Mistakes Essential Visual Styling (no layout override)
+   ========================================================================== */
+
+:root {
+  /* HMCL default primary color (Theme.BLUE / blue.css: #5C6BC0) */
+  --vp-c-brand-1: #5c6bc0;
+  --vp-c-brand-2: #4957ad;
+  --vp-c-brand-3: #3f51b5;
+  --vp-c-brand-soft: rgba(92, 107, 192, 0.14);
+
+  /* Minimal Mistakes light palette */
+  --vp-c-bg: #ffffff;
+  --vp-c-bg-soft: #f2f3f3;
+  --vp-c-bg-alt: #f7f8f8;
+  --vp-c-text-1: #3d4144;
+  --vp-c-text-2: #646769;
+  --vp-c-text-3: #7a8288;
+  --vp-c-divider: #e4e6e7;
+  --vp-c-border: #d5d8da;
+
+  /* Minimal Mistakes typography */
+  --vp-font-family-base: -apple-system, BlinkMacSystemFont, "Roboto", "Segoe UI",
+    "Helvetica Neue", "Lucida Grande", Arial, sans-serif;
+  --vp-font-family-mono: Monaco, Consolas, "Lucida Console", ui-monospace, monospace;
+
+  /* Minimal Mistakes semantic colors */
+  --mm-info: #3b9cba;
+  --mm-success: #3fa63f;
+  --mm-warning: #d67f05;
+  --mm-danger: #ee5f5b;
+  --mm-primary: #5c6bc0;
+  --mm-code-bg: #fafafa;
+  --mm-radius: 4px;
+}
+
+.dark {
+  /* Harmonized HMCL Indigo for dark mode */
+  --vp-c-brand-1: #8c9eff;
+  --vp-c-brand-2: #7986cb;
+  --vp-c-brand-3: #5c6bc0;
+  --vp-c-brand-soft: rgba(140, 158, 255, 0.16);
+
+  /* Minimal Mistakes Dark skin surfaces (#252a34 / #eaeaea) */
+  --vp-c-bg: #252a34;
+  --vp-c-bg-soft: #1f242d;
+  --vp-c-bg-alt: #1d2129;
+  --vp-c-text-1: #eaeaea;
+  --vp-c-text-2: #b8bcc4;
+  --vp-c-text-3: #8c93a0;
+  --vp-c-divider: rgba(255, 255, 255, 0.14);
+  --vp-c-border: rgba(255, 255, 255, 0.18);
+
+  --mm-code-bg: #1e222b;
+}
+
+/* PR Preview Sticky Banner */
+.hmcl-preview-banner {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  padding: 0.45rem 1rem;
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 500;
+  background-color: color-mix(in srgb, var(--mm-warning) 18%, var(--vp-c-bg));
+  color: var(--vp-c-text-1);
+  border-bottom: 1px solid color-mix(in srgb, var(--mm-warning) 45%, transparent);
+}
+
+.hmcl-preview-banner a {
+  color: var(--vp-c-brand-1);
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+/* Document Header & Metadata */
+.hmcl-doc-header {
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.hmcl-doc-title {
+  margin: 0;
+  font-size: 1.85rem;
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+}
+
+.hmcl-doc-excerpt {
+  margin: 0.45rem 0 0;
+  color: var(--vp-c-text-2);
+  font-size: 0.95rem;
+}
+
+.hmcl-doc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin-top: 0.65rem;
+  font-size: 0.82rem;
+  color: var(--vp-c-text-2);
+}
+
+/* Minimal Mistakes Typography & Headings inside .vp-doc */
+.vp-doc {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.vp-doc h2 {
+  margin: 2rem 0 0.75rem;
+  padding-top: 0;
+  padding-bottom: 0.45rem;
+  border-top: none;
+  border-bottom: 1px solid var(--vp-c-divider);
+  font-size: 1.35rem;
+}
+
+.vp-doc h2 .header-anchor {
+  top: 0;
+}
+
+.vp-doc h3 {
+  font-size: 1.15rem;
+}
+
+.vp-doc a {
+  text-underline-offset: 2px;
+}
+
+/* Minimal Mistakes Blockquotes */
+.vp-doc blockquote {
+  margin: 1.25rem 0;
+  padding: 0.25rem 1rem;
+  border-left: 0.25em solid var(--vp-c-brand-1);
+  color: var(--vp-c-text-2);
+  font-style: normal;
+}
+
+/* Minimal Mistakes Notice / GFM Alert Blocks */
+.vp-doc .custom-block {
+  border-radius: var(--mm-radius);
+  border: none;
+  border-left: 4px solid var(--vp-c-border);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
+  padding: 0.85rem 1rem;
+  font-size: 0.92rem;
+}
+
+.vp-doc .custom-block.info {
+  border-left-color: var(--mm-info);
+  background-color: color-mix(in srgb, var(--mm-info) 14%, var(--vp-c-bg));
+}
+
+.vp-doc .custom-block.tip {
+  border-left-color: var(--mm-success);
+  background-color: color-mix(in srgb, var(--mm-success) 14%, var(--vp-c-bg));
+}
+
+.vp-doc .custom-block.important {
+  border-left-color: var(--mm-primary);
+  background-color: color-mix(in srgb, var(--mm-primary) 14%, var(--vp-c-bg));
+}
+
+.vp-doc .custom-block.warning {
+  border-left-color: var(--mm-warning);
+  background-color: color-mix(in srgb, var(--mm-warning) 16%, var(--vp-c-bg));
+}
+
+.vp-doc .custom-block.danger {
+  border-left-color: var(--mm-danger);
+  background-color: color-mix(in srgb, var(--mm-danger) 15%, var(--vp-c-bg));
+}
+
+/* Minimal Mistakes utility & notice classes (for native HTML in Markdown) */
+.vp-doc .notice,
+.vp-doc .notice--primary,
+.vp-doc .notice--info,
+.vp-doc .notice--warning,
+.vp-doc .notice--success,
+.vp-doc .notice--danger {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  color: var(--vp-c-text-1);
+  font-size: 0.92rem;
+  border-radius: var(--mm-radius);
+  background-color: var(--vp-c-bg-soft);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.12);
+}
+
+.vp-doc .notice--primary {
+  background-color: color-mix(in srgb, var(--mm-primary) 16%, var(--vp-c-bg));
+}
+
+.vp-doc .notice--info {
+  background-color: color-mix(in srgb, var(--mm-info) 16%, var(--vp-c-bg));
+}
+
+.vp-doc .notice--warning {
+  background-color: color-mix(in srgb, var(--mm-warning) 18%, var(--vp-c-bg));
+}
+
+.vp-doc .notice--success {
+  background-color: color-mix(in srgb, var(--mm-success) 16%, var(--vp-c-bg));
+}
+
+.vp-doc .notice--danger {
+  background-color: color-mix(in srgb, var(--mm-danger) 16%, var(--vp-c-bg));
+}
+
+.vp-doc .text-center {
+  text-align: center;
+}
+
+.vp-doc .align-center {
+  display: block;
+  margin-inline: auto;
+}
+
+.vp-doc .btn {
+  display: inline-block;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #fff;
+  background-color: var(--vp-c-brand-1);
+  border: none;
+  border-radius: var(--mm-radius);
+  cursor: pointer;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.vp-doc .btn:hover:not(:disabled) {
+  background-color: var(--vp-c-brand-2);
+}
+
+.vp-doc .btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Ensure legacy fixed modals sit above VitePress navbar */
+#alert-modal {
+  z-index: 100 !important;
+}
+
+#alert-modal > .notice {
+  max-width: 720px;
+  max-height: 85vh;
+  overflow-y: auto;
+  background-color: var(--vp-c-bg);
+}
+
+/* Minimal Mistakes Tables */
+.vp-doc table {
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.vp-doc thead {
+  background-color: var(--vp-c-bg-soft);
+}
+
+.vp-doc th {
+  background-color: var(--vp-c-bg-soft);
+  border: none;
+  border-bottom: 2px solid var(--vp-c-border);
+  text-align: left;
+  font-weight: 700;
+}
+
+.vp-doc td {
+  border: none;
+  border-bottom: 1px solid var(--vp-c-divider);
+  vertical-align: middle;
+}
+
+.vp-doc tr:nth-child(2n) {
+  background-color: transparent;
+}
+
+.vp-doc table img {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Minimal Mistakes Inline Code & Media */
+.vp-doc :not(pre) > code {
+  border-radius: var(--mm-radius);
+  background-color: var(--mm-code-bg);
+  border: 1px solid var(--vp-c-divider);
+  padding: 0.12em 0.38em;
+  color: var(--vp-c-text-1);
+}
+
+.vp-doc div[class*="language-"] {
+  border-radius: var(--mm-radius);
+}
+
+.vp-doc picture img,
+.vp-doc img {
+  border-radius: var(--mm-radius);
+}
+
+/* Minimal Mistakes Footer (shown on every doc page) */
+.hmcl-page-footer {
+  margin-top: 2.5rem;
+  padding: 1.25rem 1.25rem 1.4rem;
+  border-radius: var(--mm-radius);
+  background-color: var(--vp-c-bg-soft);
+  border-top: 1px solid var(--vp-c-divider);
+  color: var(--vp-c-text-2);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.hmcl-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.25rem;
+  margin-bottom: 0.45rem;
+}
+
+.hmcl-footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--vp-c-text-1);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.hmcl-footer-links a:hover {
+  color: var(--vp-c-brand-1);
+  text-decoration: underline;
+}
+
+.hmcl-footer-copyright {
+  font-size: 0.78rem;
+  color: var(--vp-c-text-2);
+}
+
+.hmcl-footer-copyright a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.hmcl-footer-copyright a:hover {
+  color: var(--vp-c-brand-1);
+  text-decoration: underline;
+}

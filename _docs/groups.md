@@ -23,9 +23,7 @@ authors:
 
 以下为闲聊群，欢迎所有用户加入（同时加入多个群聊会被踢出）：
 
-{% for group in site.data.groups -%}
-- [{{ group.name }}]({{ group.link }}){% if group.status %}（{{ group.status }}）{% endif %}
-{% endfor %}
+<GroupList />
 
 我们会不定期清理用户群中超过三个月没有发言的非活跃成员，每次清理前我们会提前一周在群内发布公告。
 
